@@ -1,0 +1,76 @@
+{
+  "chrome": "159.0.8154.6",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "auto": true,
+  "seconds": 90.01,
+  "intervals": 5371,
+  "fps": 59.67,
+  "comparisonSeconds": 10,
+  "firstFps": 57.01,
+  "lastFps": 60,
+  "intervalMs": {
+    "mean": 16.76,
+    "p95": 16.7,
+    "p99": 16.8,
+    "worst": 516.7
+  },
+  "over25ms": 1,
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+  "missed": 0,
+  "ranges": {
+    "calls": [
+      27,
+      30
+    ],
+    "triangles": [
+      101658,
+      143246
+    ],
+    "textures": [
+      8,
+      8
+    ],
+    "geometries": [
+      31,
+      31
+    ],
+    "bufferBytes": [
+      1915804,
+      1915804
+    ],
+    "textureBytes": [
+      19590968,
+      19590968
+    ]
+  },
+  "quality": [
+    {
+      "ms": 0,
+      "preset": "High",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "ms": 10083,
+      "preset": "Ultra",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "metres": 3271.9242895152775,
+  "overtakes": 92,
+  "impacts": 30,
+  "misses": 23,
+  "unknownTextureFormats": [],
+  "cleanup": {
+    "extraFrames": 0,
+    "textures": 0,
+    "geometries": 0,
+    "bufferBytes": 0,
+    "textureBytes": 36
+  },
+  "errors": []
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101222" />
+    <title>Astra | Brickell Highway</title>
+    <meta name="description" content="Drive the Astra GT through five lanes of sunset traffic. Play this 3D highway racer with a keyboard or touch controls." />
+    <meta property="og:title" content="Astra Highway" />
+    <meta property="og:description" content="Race through Brickell at sunset. Chain close passes and keep your combo alive." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://kelvinn212.github.io/astra-highway/brickell.jpg" />
+    <meta property="og:image:alt" content="The red Astra GT in highway traffic at sunset" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas
+      id="game"
+      aria-label="Astra highway racing. Use W to accelerate, S to brake and A or D to steer. Escape pauses the game."
+    ></canvas>
+    <div id="loading" role="status">
+      <img src="./mark.svg" width="58" alt="" /><span>Loading Brickell</span>
+    </div>
+    <main id="hud" hidden>
+      <section id="stats" aria-label="Run statistics">
+        <div class="metric">
+          <span class="label"
+            ><svg viewBox="0 0 22 16" width="21" aria-hidden="true">
+              <path
+                d="M3 0h5L7 5H2zm9 0h5l-1 5h-5zM6 5h5l-1 5H5zm9 0h5l-1 5h-5zM1 10h5l-1 5H0zm9 0h5l-1 5H9z"
+              /></svg
+            >Score</span
+          ><strong id="score">000000</strong>
+        </div>
+        <div class="metric combo">
+          <span class="label">Combo</span><strong id="combo">×1</strong>
+          <div id="time"></div>
+        </div>
+      </section>
+      <nav aria-label="Driving options">
+        <button id="sound" aria-label="Mute sound" title="Mute sound (M)">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+            <path id="waves" d="M16 8a6 6 0 010 8M19 5a10 10 0 010 14" />
+            <path id="silent" d="m16 9 6 6m-6 0 6-6" />
+          </svg>
+        </button>
+        <button id="settings" aria-label="Graphics and audio settings" title="Settings">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="m10 2-1 2.4-2 .95-2.55-.27L2.3 8.55 4 10.69v2.62l-1.7 2.14 2.15 3.47L7 18.65l2 .95 1 2.4h4l1-2.4 2-.95 2.55.27 2.15-3.47L20 13.31v-2.62l1.7-2.14-2.15-3.47-2.55.27-2-.95L14 2z"
+            />
+            <circle cx="12" cy="12" r="3.4" />
+          </svg>
+        </button>
+        <button id="pause" aria-label="Pause" title="Pause (Esc)">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 5v14m10-14v14" stroke-width="4.5" stroke-linecap="square" />
+          </svg>
+        </button>
+      </nav>
+      <div id="notice" aria-live="polite"></div>
+      <section id="map" aria-label="Brickell route">
+        <canvas width="420" height="292" id="radar"></canvas>
+        <div class="location">
+          <span>Brickell</span><b><span id="distance">0.00</span> km</b>
+        </div>
+      </section>
+      <section id="telemetry" aria-label="Tachometer">
+        <svg viewBox="0 0 240 225" id="dial" aria-hidden="true"></svg>
+        <div id="speed">115</div>
+        <div id="unit">km/h</div>
+        <div id="gear" aria-label="Gear">3</div>
+      </section>
+      <div id="tips">
+        <div><kbd>W</kbd> Accelerate</div>
+        <div><kbd>S</kbd> Brake</div>
+        <div><kbd>A</kbd><kbd>D</kbd> Steer</div>
+      </div>
+      <section id="touch" aria-label="Touch controls">
+        <div>
+          <button data-key="KeyA" aria-label="Steer left">
+            <svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8" /></svg></button
+          ><button data-key="KeyD" aria-label="Steer right">
+            <svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" /></svg>
+          </button>
+        </div>
+        <div><button data-key="KeyS">Brake</button><button data-key="KeyW">Gas</button></div>
+      </section>
+      <output id="perf" hidden></output>
+    </main>
+    <dialog id="panel" aria-labelledby="title">
+      <h1 id="title">Paused</h1>
+      <div id="summary"></div>
+      <div class="fields">
+        <label
+          >Graphics<select id="quality">
+            <option value="-1">Auto</option>
+            <option value="0">Low</option>
+            <option value="1">Medium</option>
+            <option value="2">High</option>
+            <option value="3">Ultra</option>
+          </select></label
+        >
+        <label
+          >Shadows<select id="shadow">
+            <option value="-1">Match preset</option>
+            <option value="0">Contact</option>
+            <option value="1">Soft</option>
+            <option value="2">Detailed</option>
+          </select></label
+        >
+        <label>Volume<input type="range" min="0" max="100" value="50" id="volume" /></label>
+        <label>Mute audio<input type="checkbox" id="mute" /></label>
+        <label>Performance display<input type="checkbox" id="display" /></label>
+      </div>
+      <p id="keys">
+        <span id="instructions">Use WASD or arrow keys to drive. Press Esc to pause.</span> Pass close to
+        traffic above 90 km/h to build a combo.
+      </p>
+      <footer><button id="restart">Restart</button><button id="resume">Resume</button></footer>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

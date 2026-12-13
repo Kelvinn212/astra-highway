@@ -1,0 +1,48 @@
+{
+  "name": "astra-highway",
+  "version": "1.0.0",
+  "description": "An endless 3D highway racer set in a sunset city inspired by Miami. Built with Three.js and TypeScript.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tools/drive.test.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "assets": "node tools/hero.mjs && node tools/surfaces.mjs",
+    "test:browser": "npm run build && node tools/browser.mjs",
+    "benchmark": "npm run build && node tools/benchmark.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@gpu-tex-enc/basis": "^1.16.4",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "author": "Kelvinn212",
+  "homepage": "https://kelvinn212.github.io/astra-highway/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kelvinn212/astra-highway.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kelvinn212/astra-highway/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
